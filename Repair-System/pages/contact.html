@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดต่อครูและบุคลากร | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/user.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="text" id="contact-search" class="form-control search-input" placeholder="ค้นหาชื่อครู บุคลากร หรือตำแหน่ง..." />
+            <select id="contact-dept" class="form-control" style="width:auto;min-width:200px;"></select>
+          </div>
+        </div>
+
+        <div id="staff-contact-grid" class="contact-grid" style="margin-bottom:24px;"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📨 ประวัติการส่งข้อความติดต่อของคุณ</h2>
+          </div>
+          <div class="card-body">
+            <div id="sent-messages-list" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Send Message Modal -->
+  <div id="contact-msg-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">ส่งข้อความถึงครู / บุคลากร</h3>
+        <button type="button" class="modal-close" data-close-modal="contact-msg-modal">×</button>
+      </div>
+      <form id="contact-msg-form">
+        <div class="modal-body">
+          <input type="hidden" id="msg-staff-id" />
+          <div class="form-group">
+            <label class="form-label">ผู้รับข้อความ</label>
+            <input type="text" id="msg-staff-name" class="form-control" disabled />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg-subject">หัวข้อเรื่อง <span class="required-star">*</span></label>
+            <input type="text" id="msg-subject" class="form-control" placeholder="เช่น สอบถามการใช้ห้องปฏิบัติการ / แจ้งเหตุเร่งด่วน" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg-body">รายละเอียดข้อความ <span class="required-star">*</span></label>
+            <textarea id="msg-body" class="form-control" placeholder="พิมพ์ข้อความที่ต้องการติดต่อ..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="contact-msg-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

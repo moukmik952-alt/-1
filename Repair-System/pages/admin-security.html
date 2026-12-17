@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Center | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body data-page="admin-security">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">เหตุการณ์ผิดปกติทั้งหมด</div>
+              <div class="stat-value" id="sec-total-events">0</div>
+              <div class="stat-sub">Suspicious / High Risk / Review</div>
+            </div>
+            <div class="stat-icon amber">🛡️</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">รอ Admin ตรวจสอบ</div>
+              <div class="stat-value" id="sec-pending-review">0</div>
+              <div class="stat-sub">ต้องตัดสินใจโดยผู้ดูแล</div>
+            </div>
+            <div class="stat-icon sky">🔍</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">บัญชีที่ถูกจำกัดชั่วคราว</div>
+              <div class="stat-value" id="sec-suspended-users">0</div>
+              <div class="stat-sub">สามารถตรวจสอบและปลดระงับได้</div>
+            </div>
+            <div class="stat-icon blue">⛔</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">รูปภาพถูกคัดกรอง/ปฏิเสธ</div>
+              <div class="stat-value" id="sec-flagged-images">0</div>
+              <div class="stat-sub">AI Image Moderation</div>
+            </div>
+            <div class="stat-icon green">🖼️</div>
+          </div>
+        </div>
+
+        <!-- Security Events Table -->
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-header">
+            <h2 class="card-title">🚨 บันทึกเหตุการณ์ตรวจจับสแปมและการก่อกวน (Anti-Abuse Logs)</h2>
+            <div class="toolbar-group">
+              <input type="text" id="sec-search" class="form-control" style="min-width:200px;" placeholder="ค้นหาชื่อผู้ใช้, เหตุการณ์..." />
+              <select id="sec-risk-filter" class="form-control" style="width:auto;">
+                <option value="">ทุกระดับความเสี่ยง</option>
+                <option value="Normal">Normal (ปกติ)</option>
+                <option value="Suspicious">Suspicious (น่าสงสัย)</option>
+                <option value="High Risk">High Risk (เสี่ยงสูง)</option>
+                <option value="Under Review">Under Review (รอตรวจสอบ)</option>
+              </select>
+              <select id="sec-decision-filter" class="form-control" style="width:auto;">
+                <option value="">ทุกสถานะการตรวจ</option>
+                <option value="pending">รอ Admin ตรวจสอบ</option>
+                <option value="approved">อนุมัติแล้ว</option>
+                <option value="rejected">ปฏิเสธแล้ว</option>
+                <option value="suspended">ระงับชั่วคราว</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันเวลา</th>
+                  <th>ผู้ใช้งาน</th>
+                  <th>ประเภทเหตุการณ์</th>
+                  <th>ระดับความเสี่ยง</th>
+                  <th>รายละเอียด / หลักฐาน</th>
+                  <th>ผลการตรวจสอบ</th>
+                  <th>การดำเนินการของ Admin</th>
+                </tr>
+              </thead>
+              <tbody id="sec-events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Suspended / Restricted Accounts -->
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-header">
+            <h2 class="card-title">🔒 บัญชีที่ถูกจำกัดการส่งคำร้องชั่วคราว (ตรวจสอบและปลดระงับ)</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ผู้ใช้งาน</th>
+                  <th>ประเภทบัญชี</th>
+                  <th>เหตุผลที่จำกัดชั่วคราว</th>
+                  <th>สิ้นสุดการจำกัด</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="sec-suspended-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audit Trail & AI Logs -->
+        <div class="admin-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📜 Audit Trail (ประวัติการทำงานในระบบ)</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>เวลา</th>
+                    <th>ผู้ดำเนินการ</th>
+                    <th>การกระทำ</th>
+                    <th>เป้าหมาย</th>
+                    <th>รายละเอียด</th>
+                  </tr>
+                </thead>
+                <tbody id="sec-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🤖 AI Logs (ไม่บันทึกข้อมูลลับ)</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" style="min-width:480px;">
+                <thead>
+                  <tr>
+                    <th>เวลา</th>
+                    <th>สิทธิ์</th>
+                    <th>กิจกรรม AI</th>
+                    <th>หัวข้อ</th>
+                    <th>Privacy Guard</th>
+                  </tr>
+                </thead>
+                <tbody id="sec-ailogs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

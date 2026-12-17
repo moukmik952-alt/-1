@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการงานซ่อม | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/technician.css" />
+</head>
+<body data-page="tech-jobs">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <div class="tabs-bar" style="margin-bottom:0;">
+            <button type="button" class="tab-btn" data-job-filter="all">ทั้งหมดที่ได้รับมอบหมาย</button>
+            <button type="button" class="tab-btn" data-job-filter="pending">รอดำเนินการ</button>
+            <button type="button" class="tab-btn" data-job-filter="in_progress">กำลังซ่อม</button>
+          </div>
+          <input type="text" id="tech-job-search" class="form-control search-input" placeholder="ค้นหาเลขที่ใบแจ้ง, อุปกรณ์, ห้อง, ผู้แจ้ง..." />
+        </div>
+
+        <div id="tech-jobs-grid" class="jobs-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="tech-detail-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">รายละเอียดและรูปภาพอุปกรณ์</h3>
+        <button type="button" class="modal-close" data-close-modal="tech-detail-modal">×</button>
+      </div>
+      <div id="tech-detail-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="tech-detail-modal">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Repair Modal -->
+  <div id="tech-complete-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">บันทึกผลการซ่อมและปิดงาน</h3>
+        <button type="button" class="modal-close" data-close-modal="tech-complete-modal">×</button>
+      </div>
+      <form id="tech-complete-form">
+        <div class="modal-body">
+          <input type="hidden" id="comp-repair-id" />
+          <div style="padding:10px 14px;background:#eff6ff;border-radius:10px;margin-bottom:14px;font-weight:700;color:#1d4ed8;" id="comp-ticket-label"></div>
+          <div class="form-group">
+            <label class="form-label" for="comp-repaired-eq">ระบุอุปกรณ์ที่ซ่อมเสร็จแล้ว <span class="required-star">*</span></label>
+            <input type="text" id="comp-repaired-eq" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comp-parts">อะไหล่ / วัสดุที่ใช้ (ถ้ามี)</label>
+            <input type="text" id="comp-parts" class="form-control" placeholder="เช่น เปลี่ยนหลอดไฟ, ทำความสะอาดหัวพิมพ์" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comp-note">บันทึกผลการซ่อม <span class="required-star">*</span></label>
+            <textarea id="comp-note" class="form-control" placeholder="สรุปสาเหตุ การแก้ไข และผลการทดสอบ" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="tech-complete-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-success">✅ ยืนยันซ่อมเสร็จแล้ว</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/technician.js"></script>
+</body>
+</html>

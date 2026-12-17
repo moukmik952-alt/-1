@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบ | Repair Management System</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <!-- Left Branding Panel -->
+    <section class="login-hero">
+      <div>
+        <div class="hero-brand">
+          <img src="assets/logo.png" alt="โลโก้วิทยาลัยเทคโนโลยีขอนแก่น" class="hero-logo" />
+          <div>
+            <div class="hero-college" id="login-college-name">วิทยาลัยเทคโนโลยีขอนแก่น</div>
+            <div class="hero-address" id="login-college-addr">ต.ในเมือง อ.เมือง จ.ขอนแก่น</div>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <span class="hero-pill">ระบบบริการแจ้งซ่อมออนไลน์ • AI &amp; Security Ready</span>
+          <h1 class="hero-title">Repair Management System</h1>
+          <p class="hero-desc">
+            ระบบบริหารจัดการงานแจ้งซ่อมอุปกรณ์และครุภัณฑ์ภายในวิทยาลัย แยกสิทธิ์การทำงานชัดเจน
+            พร้อม AI ผู้ช่วยคัดกรองปัญหาและระบบป้องกันสแปม/ความปลอดภัยข้อมูลส่วนบุคคล
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-roles">
+        <div class="hero-role-item">
+          <strong>1. นักเรียน / อาจารย์ (Student &amp; Teacher)</strong>
+          แจ้งซ่อมอุปกรณ์ แนบภาพถ่ายพร้อม AI คัดกรองเบื้องต้น ติดตามสถานะและติดต่อบุคลากร
+        </div>
+        <div class="hero-role-item">
+          <strong>2. เจ้าหน้าที่ซ่อมบำรุง (Technician)</strong>
+          รับงานซ่อม ดูรายละเอียดและรูปภาพอุปกรณ์ อัปเดตสถานะกำลังซ่อม และบันทึกผลการซ่อม
+        </div>
+        <div class="hero-role-item">
+          <strong>3. ผู้ดูแลระบบ (Admin)</strong>
+          ภาพรวมงานซ่อม มอบหมายช่าง จัดการบัญชี อาคารห้องเรียน รายงาน และศูนย์ Security Center
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Auth Panel (Clean on initial load: zero notification popups) -->
+    <section class="login-form-panel">
+      <div class="login-header">
+        <h2 id="auth-heading">เข้าสู่ระบบ</h2>
+        <p id="auth-subheading">เลือกประเภทผู้ใช้งาน แล้วกรอกชื่อผู้ใช้ภาษาอังกฤษและรหัสผ่านของคุณ</p>
+      </div>
+
+      <div class="auth-mode-tabs" role="tablist">
+        <button type="button" id="tab-mode-login" class="auth-mode-btn active">เข้าสู่ระบบ</button>
+        <button type="button" id="tab-mode-register" class="auth-mode-btn">ลงทะเบียนบัญชีใหม่</button>
+      </div>
+
+      <div id="login-error" class="login-error" role="alert"></div>
+      <div id="login-success" class="login-success" role="status"></div>
+
+      <!-- Shared Account Type Selector -->
+      <span class="account-type-label">1. เลือกประเภทผู้ใช้งาน <span class="required-star">*</span></span>
+      <div class="account-type-grid" role="radiogroup" aria-label="ประเภทผู้ใช้งาน">
+        <button type="button" class="type-card active" data-type="STUDENT">
+          <span class="type-icon">🎓</span>
+          <span>
+            <span class="type-title" style="display:block;">นักเรียน</span>
+            <span class="type-sub">Student</span>
+          </span>
+        </button>
+        <button type="button" class="type-card" data-type="TEACHER">
+          <span class="type-icon">👩‍🏫</span>
+          <span>
+            <span class="type-title" style="display:block;">อาจารย์</span>
+            <span class="type-sub">Teacher</span>
+          </span>
+        </button>
+        <button type="button" class="type-card" data-type="TECHNICIAN">
+          <span class="type-icon">🔧</span>
+          <span>
+            <span class="type-title" style="display:block;">เจ้าหน้าที่ซ่อมบำรุง</span>
+            <span class="type-sub">Technician</span>
+          </span>
+        </button>
+        <button type="button" class="type-card" data-type="ADMIN">
+          <span class="type-icon">🛡️</span>
+          <span>
+            <span class="type-title" style="display:block;">ผู้ดูแลระบบ</span>
+            <span class="type-sub">Admin</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" novalidate>
+        <div id="role-context-hint" class="role-context-hint">
+          สำหรับนักเรียน: กรอกชื่อผู้ใช้ภาษาอังกฤษ (เช่น user1) หรือรหัสนักเรียน (6701001)
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" id="lbl-identifier" for="username">ชื่อผู้ใช้ภาษาอังกฤษ / รหัสนักเรียน <span class="required-star">*</span></label>
+          <input type="text" id="username" class="form-control" placeholder="เช่น user1 หรือ 6701001" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">รหัสผ่าน (อย่างน้อย 4 ตัว) <span class="required-star">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="password" class="form-control" placeholder="กรอกรหัสผ่าน (เช่น 1234)" required autocomplete="current-password" style="padding-right:40px;" />
+            <button type="button" id="btn-toggle-pass" class="password-toggle-btn" title="แสดง/ซ่อนรหัสผ่าน">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-submit">เข้าสู่ระบบ</button>
+
+        <div class="demo-box">
+          <div class="demo-title">บัญชีทดลองใช้งาน (คลิกเพื่อเลือกประเภทบัญชีและกรอกอัตโนมัติ)</div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" data-type="STUDENT" data-user="user1" data-pass="1234">
+              <strong>🎓 นักเรียน (Student)</strong>
+              <span>user1 / 1234</span>
+            </button>
+            <button type="button" class="demo-btn" data-type="TEACHER" data-user="teacher1" data-pass="1234">
+              <strong>👩‍🏫 อาจารย์ (Teacher)</strong>
+              <span>teacher1 / 1234</span>
+            </button>
+            <button type="button" class="demo-btn" data-type="TECHNICIAN" data-user="tech1" data-pass="1234">
+              <strong>🔧 เจ้าหน้าที่ซ่อม (Tech)</strong>
+              <span>tech1 / 1234</span>
+            </button>
+            <button type="button" class="demo-btn" data-type="ADMIN" data-user="admin" data-pass="1234">
+              <strong>🛡️ ผู้ดูแลระบบ (Admin)</strong>
+              <span>admin / 1234</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" style="display:none;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">ชื่อเล่น / ชื่อผู้ใช้ภาษาอังกฤษ (อย่างน้อย 3 ตัว) <span class="required-star">*</span></label>
+          <input type="text" id="reg-username" class="form-control" placeholder="เช่น nick, khao, somchai01 (ภาษาอังกฤษเท่านั้น)" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร) <span class="required-star">*</span></label>
+          <input type="password" id="reg-password" class="form-control" placeholder="เช่น 1234 หรือ abcd" required />
+        </div>
+
+        <div class="form-grid" style="gap:10px;">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" for="reg-fullname">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+            <input type="text" id="reg-fullname" class="form-control" placeholder="เช่น นายธนกฤต ใจดี" required />
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" id="lbl-reg-code" for="reg-code">รหัสนักเรียน (ถ้ามี)</label>
+            <input type="text" id="reg-code" class="form-control" placeholder="เช่น 6701999" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-dept">แผนกวิชา / ชั้นเรียน / ฝ่าย</label>
+          <input type="text" id="reg-dept" class="form-control" placeholder="เช่น ปวช.2 เทคโนโลยีสารสนเทศ" />
+        </div>
+
+        <button type="submit" class="btn btn-primary login-submit">สร้างบัญชีและเข้าสู่ระบบ</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const DB = window.RMS_DB;
+      const AUTH = window.RMS_AUTH;
+
+      // Clear any leftover flash messages so login page has ZERO notification clutter on load
+      AUTH.consumeFlash();
+
+      const settings = DB.getSettings();
+      document.getElementById('login-college-name').textContent = settings.collegeName;
+      document.getElementById('login-college-addr').textContent = settings.address;
+
+      const TYPE_CONFIG = {
+        STUDENT: {
+          label: 'ชื่อผู้ใช้ภาษาอังกฤษ / รหัสนักเรียน',
+          placeholder: 'เช่น user1 หรือ 6701001',
+          hint: 'สำหรับนักเรียน: กรอกชื่อผู้ใช้ภาษาอังกฤษ (เช่น user1) หรือรหัสนักเรียน (6701001)',
+          regCodeLabel: 'รหัสนักเรียน (ถ้ามี)',
+          regCodePlaceholder: 'เช่น 6701999',
+          role: DB.ROLES.USER,
+          userType: 'นักเรียน'
+        },
+        TEACHER: {
+          label: 'ชื่อผู้ใช้ภาษาอังกฤษ / รหัสอาจารย์',
+          placeholder: 'เช่น teacher1 หรือ TCH-001',
+          hint: 'สำหรับอาจารย์: กรอกชื่อผู้ใช้ภาษาอังกฤษ (เช่น teacher1) หรือรหัสอาจารย์ (TCH-001)',
+          regCodeLabel: 'รหัสอาจารย์ (ถ้ามี)',
+          regCodePlaceholder: 'เช่น TCH-002',
+          role: DB.ROLES.USER,
+          userType: 'อาจารย์'
+        },
+        TECHNICIAN: {
+          label: 'ชื่อผู้ใช้ภาษาอังกฤษ / รหัสเจ้าหน้าที่ซ่อม',
+          placeholder: 'เช่น tech1 หรือ TECH-001',
+          hint: 'สำหรับเจ้าหน้าที่ซ่อมบำรุง: กรอกชื่อผู้ใช้ภาษาอังกฤษ (เช่น tech1) หรือรหัสช่าง (TECH-001)',
+          regCodeLabel: 'รหัสช่าง (ถ้ามี)',
+          regCodePlaceholder: 'เช่น TECH-003',
+          role: DB.ROLES.TECHNICIAN,
+          userType: 'เจ้าหน้าที่ซ่อมบำรุง'
+        },
+        ADMIN: {
+          label: 'ชื่อผู้ใช้ภาษาอังกฤษ / รหัสผู้ดูแลระบบ',
+          placeholder: 'เช่น admin หรือ ADM-001',
+          hint: 'สำหรับผู้ดูแลระบบ (Admin): กรอกชื่อผู้ใช้ภาษาอังกฤษ (เช่น admin) หรือรหัสผู้ดูแล (ADM-001)',
+          regCodeLabel: 'รหัสผู้ดูแลระบบ (ถ้ามี)',
+          regCodePlaceholder: 'เช่น ADM-002',
+          role: DB.ROLES.ADMIN,
+          userType: 'ผู้ดูแลระบบ'
+        }
+      };
+
+      let selectedType = 'STUDENT';
+      const typeCards = document.querySelectorAll('.type-card');
+      const lblId = document.getElementById('lbl-identifier');
+      const hintEl = document.getElementById('role-context-hint');
+      const userInp = document.getElementById('username');
+      const passInp = document.getElementById('password');
+      const errBox = document.getElementById('login-error');
+      const okBox = document.getElementById('login-success');
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('tab-mode-login');
+      const tabReg = document.getElementById('tab-mode-register');
+      const lblRegCode = document.getElementById('lbl-reg-code');
+      const regCodeInp = document.getElementById('reg-code');
+
+      function clearAlerts() {
+        errBox.classList.remove('show');
+        errBox.textContent = '';
+        okBox.classList.remove('show');
+        okBox.textContent = '';
+      }
+
+      function showError(msg) {
+        okBox.classList.remove('show');
+        errBox.textContent = msg;
+        errBox.classList.add('show');
+      }
+
+      function selectAccountType(type) {
+        selectedType = type;
+        typeCards.forEach((c) => c.classList.toggle('active', c.dataset.type === type));
+        const cfg = TYPE_CONFIG[type] || TYPE_CONFIG.STUDENT;
+        lblId.innerHTML = `${cfg.label} <span class="required-star">*</span>`;
+        userInp.placeholder = cfg.placeholder;
+        hintEl.textContent = cfg.hint;
+        lblRegCode.textContent = cfg.regCodeLabel;
+        regCodeInp.placeholder = cfg.regCodePlaceholder;
+        clearAlerts();
+      }
+
+      function switchMode(mode) {
+        clearAlerts();
+        if (mode === 'register') {
+          tabLogin.classList.remove('active');
+          tabReg.classList.add('active');
+          loginForm.style.display = 'none';
+          regForm.style.display = 'block';
+          document.getElementById('auth-heading').textContent = 'ลงทะเบียนบัญชีใหม่';
+          document.getElementById('auth-subheading').textContent = 'ใช้ชื่อเล่นภาษาอังกฤษและรหัสผ่านอย่างน้อย 4 ตัวอักษร';
+        } else {
+          tabReg.classList.remove('active');
+          tabLogin.classList.add('active');
+          regForm.style.display = 'none';
+          loginForm.style.display = 'block';
+          document.getElementById('auth-heading').textContent = 'เข้าสู่ระบบ';
+          document.getElementById('auth-subheading').textContent = 'เลือกประเภทผู้ใช้งาน แล้วกรอกชื่อผู้ใช้ภาษาอังกฤษและรหัสผ่านของคุณ';
+        }
+      }
+
+      tabLogin.addEventListener('click', () => switchMode('login'));
+      tabReg.addEventListener('click', () => switchMode('register'));
+
+      typeCards.forEach((card) => {
+        card.addEventListener('click', () => selectAccountType(card.dataset.type));
+      });
+
+      document.getElementById('btn-toggle-pass').addEventListener('click', function () {
+        const isPass = passInp.type === 'password';
+        passInp.type = isPass ? 'text' : 'password';
+        this.textContent = isPass ? '🙈' : '👁️';
+      });
+
+      document.querySelectorAll('.demo-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          switchMode('login');
+          selectAccountType(this.dataset.type);
+          userInp.value = this.dataset.user;
+          passInp.value = this.dataset.pass;
+          clearAlerts();
+        });
+      });
+
+      // Login submission
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAlerts();
+
+        const res = AUTH.login(userInp.value, passInp.value, selectedType);
+        if (!res.ok) {
+          showError(res.message);
+          return;
+        }
+        window.location.href = res.redirectUrl;
+      });
+
+      // Registration submission (English nickname + >=4 char password)
+      regForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAlerts();
+
+        const username = document.getElementById('reg-username').value.trim();
+        const password = document.getElementById('reg-password').value;
+        const fullName = document.getElementById('reg-fullname').value.trim();
+        const accountCode = document.getElementById('reg-code').value.trim() || username;
+        const department = document.getElementById('reg-dept').value.trim();
+        const cfg = TYPE_CONFIG[selectedType] || TYPE_CONFIG.STUDENT;
+
+        if (!/^[a-zA-Z0-9_.-]{3,30}$/.test(username)) {
+          showError('กรุณากรอกชื่อเล่น/ชื่อผู้ใช้เป็นภาษาอังกฤษหรือตัวเลข 3-30 ตัวอักษร (ไม่มีช่องว่าง)');
+          return;
+        }
+        if (String(password || '').length < 4) {
+          showError('กรุณาตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษร');
+          return;
+        }
+        if (!fullName) {
+          showError('กรุณากรอกชื่อ-นามสกุล');
+          return;
+        }
+
+        try {
+          DB.createUser({
+            username,
+            accountCode,
+            password,
+            role: cfg.role,
+            accountType: selectedType,
+            userType: cfg.userType,
+            fullName,
+            department
+          });
+
+          const loginRes = AUTH.login(username, password, selectedType);
+          if (loginRes.ok) {
+            window.location.href = loginRes.redirectUrl;
+          } else {
+            switchMode('login');
+            userInp.value = username;
+            okBox.textContent = 'สร้างบัญชีเรียบร้อยแล้ว กรุณาเข้าสู่ระบบ';
+            okBox.classList.add('show');
+          }
+        } catch (err) {
+          showError(err.message);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

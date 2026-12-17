@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประวัติการซ่อม | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/technician.css" />
+</head>
+<body data-page="tech-history">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="text" id="hist-search" class="form-control search-input" placeholder="ค้นหาเลขที่ใบแจ้ง, อุปกรณ์, ผลการซ่อม..." />
+            <select id="hist-status" class="form-control" style="width:auto;min-width:170px;">
+              <option value="">ทุกสถานะ</option>
+              <option value="ซ่อมเสร็จแล้ว">ซ่อมเสร็จแล้ว</option>
+              <option value="กำลังซ่อม">กำลังซ่อม</option>
+              <option value="รอดำเนินการ">รอดำเนินการ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📜 บันทึกประวัติงานซ่อมของฉัน</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>เลขที่ใบแจ้ง</th>
+                  <th>อุปกรณ์ที่ซ่อม / ห้อง</th>
+                  <th>ผู้แจ้ง</th>
+                  <th>ผลการซ่อมที่บันทึก</th>
+                  <th>อะไหล่/วัสดุ</th>
+                  <th>สถานะ</th>
+                  <th>วันที่อัปเดต</th>
+                </tr>
+              </thead>
+              <tbody id="tech-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="tech-detail-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">รายละเอียดประวัติการซ่อม</h3>
+        <button type="button" class="modal-close" data-close-modal="tech-detail-modal">×</button>
+      </div>
+      <div id="tech-detail-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="tech-detail-modal">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/technician.js"></script>
+</body>
+</html>

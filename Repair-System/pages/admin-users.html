@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการผู้ใช้งาน | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body data-page="admin-users">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <div class="tabs-bar" style="margin-bottom:0;">
+            <button type="button" class="tab-btn" data-role-tab="">ทั้งหมด</button>
+            <button type="button" class="tab-btn" data-role-tab="USER">นักเรียน / ครู</button>
+            <button type="button" class="tab-btn" data-role-tab="TECHNICIAN">เจ้าหน้าที่ซ่อม</button>
+            <button type="button" class="tab-btn" data-role-tab="ADMIN">ผู้ดูแลระบบ</button>
+          </div>
+          <div class="toolbar-group">
+            <input type="text" id="user-search" class="form-control search-input" placeholder="ค้นหา Username, ชื่อ, แผนก..." />
+            <button type="button" id="btn-add-user" class="btn btn-primary">+ เพิ่มผู้ใช้งาน</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">👥 รายชื่อบัญชีผู้ใช้งานในระบบ</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>ชื่อ-นามสกุล / อีเมล</th>
+                  <th>บทบาท / ประเภท</th>
+                  <th>แผนก / ความเชี่ยวชาญ</th>
+                  <th>เบอร์โทร</th>
+                  <th>สถานะ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- User CRUD Modal -->
+  <div id="admin-user-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="au-modal-title">เพิ่มบัญชีผู้ใช้งานใหม่</h3>
+        <button type="button" class="modal-close" data-close-modal="admin-user-modal">×</button>
+      </div>
+      <form id="admin-user-form">
+        <div class="modal-body">
+          <input type="hidden" id="au-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="au-username">Username <span class="required-star">*</span></label>
+              <input type="text" id="au-username" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-password">รหัสผ่าน <span id="au-password-hint" style="font-size:12px;color:#64748b;"></span></label>
+              <input type="password" id="au-password" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-role">สิทธิ์การใช้งาน (Role) <span class="required-star">*</span></label>
+              <select id="au-role" class="form-control" required>
+                <option value="USER">USER (ผู้แจ้งซ่อม)</option>
+                <option value="TECHNICIAN">TECHNICIAN (เจ้าหน้าที่ซ่อม)</option>
+                <option value="ADMIN">ADMIN (ผู้ดูแลระบบ)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-usertype">ประเภทบุคคล</label>
+              <select id="au-usertype" class="form-control">
+                <option value="นักเรียน">นักเรียน</option>
+                <option value="อาจารย์">อาจารย์</option>
+                <option value="เจ้าหน้าที่ซ่อมบำรุง">เจ้าหน้าที่ซ่อมบำรุง</option>
+                <option value="ผู้ดูแลระบบ">ผู้ดูแลระบบ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-fullname">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+              <input type="text" id="au-fullname" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-department">แผนกวิชา / ฝ่าย</label>
+              <input type="text" id="au-department" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-phone">เบอร์โทรศัพท์</label>
+              <input type="text" id="au-phone" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-email">อีเมล</label>
+              <input type="email" id="au-email" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-specialty">ความเชี่ยวชาญ (สำหรับช่าง)</label>
+              <input type="text" id="au-specialty" class="form-control" placeholder="เช่น คอมพิวเตอร์, ไฟฟ้า" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="au-status">สถานะบัญชี</label>
+              <select id="au-status" class="form-control">
+                <option value="active">ใช้งานปกติ</option>
+                <option value="inactive">ระงับการใช้งาน</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="admin-user-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

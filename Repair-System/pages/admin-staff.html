@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการครูและบุคลากร | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body data-page="admin-staff">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <input type="text" id="staff-search" class="form-control search-input" placeholder="ค้นหาชื่อครู, ตำแหน่ง, แผนก..." />
+          <button type="button" id="btn-add-staff" class="btn btn-primary">+ เพิ่มข้อมูลครู / บุคลากร</button>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-header">
+            <h2 class="card-title">🎓 ทำเนียบครูและบุคลากร (เชื่อมกับหน้าติดต่อของ User)</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ชื่อ-นามสกุล</th>
+                  <th>ตำแหน่ง</th>
+                  <th>แผนก / ฝ่าย</th>
+                  <th>เบอร์โทร / อีเมล</th>
+                  <th>ห้องทำงาน</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="admin-staff-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📨 ข้อความติดต่อล่าสุดจากนักเรียนและครู</h2>
+          </div>
+          <div class="card-body">
+            <div id="admin-messages-list" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Staff Modal -->
+  <div id="staff-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="st-modal-title">เพิ่มข้อมูลครู / บุคลากร</h3>
+        <button type="button" class="modal-close" data-close-modal="staff-modal">×</button>
+      </div>
+      <form id="staff-form">
+        <div class="modal-body">
+          <input type="hidden" id="st-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="st-name">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+              <input type="text" id="st-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-position">ตำแหน่ง <span class="required-star">*</span></label>
+              <input type="text" id="st-position" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-department">แผนก / ฝ่าย <span class="required-star">*</span></label>
+              <input type="text" id="st-department" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-office">ห้องทำงาน / อาคาร</label>
+              <input type="text" id="st-office" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-phone">เบอร์โทรศัพท์</label>
+              <input type="text" id="st-phone" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="st-email">อีเมล</label>
+              <input type="email" id="st-email" class="form-control" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="st-line">LINE ID</label>
+              <input type="text" id="st-line" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="staff-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
