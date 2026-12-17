@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Management System | วิทยาลัยเทคโนโลยีขอนแก่น</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .splash-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      text-align: center;
+      padding: 24px;
+    }
+    .splash-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid #bfdbfe;
+      background: #fff;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-wrap">
+    <img src="assets/logo.png" alt="โลโก้วิทยาลัยเทคโนโลยีขอนแก่น" class="splash-logo" />
+    <h1 style="margin:0;color:#1e3a8a;">Repair Management System</h1>
+    <p style="margin:0;color:#475569;">ระบบแจ้งซ่อมอุปกรณ์และครุภัณฑ์ วิทยาลัยเทคโนโลยีขอนแก่น</p>
+    <p style="margin:8px 0 0;font-size:13.5px;color:#64748b;">กำลังตรวจสอบสิทธิ์ผู้ใช้งาน...</p>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">ไปยังหน้าเข้าสู่ระบบ</a>
+  </div>
+
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const user = window.RMS_AUTH.getSessionUser();
+      if (user) {
+        window.location.replace(window.RMS_AUTH.getDashboardUrl(user.role));
+      } else {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</body>
+</html>

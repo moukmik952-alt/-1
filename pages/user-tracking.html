@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดตามสถานะการซ่อม | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/user.css" />
+</head>
+<body data-page="user-tracking">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input type="text" id="track-search" class="form-control search-input" placeholder="ค้นหาเลขที่ใบแจ้งซ่อม, ชื่ออุปกรณ์, ห้อง..." />
+            <select id="track-status" class="form-control" style="width:auto;min-width:170px;">
+              <option value="">ทุกสถานะ</option>
+              <option value="รอดำเนินการ">รอดำเนินการ</option>
+              <option value="กำลังซ่อม">กำลังซ่อม</option>
+              <option value="ซ่อมเสร็จแล้ว">ซ่อมเสร็จแล้ว</option>
+            </select>
+          </div>
+          <a href="report-repair.html" class="btn btn-primary">+ แจ้งซ่อมใหม่</a>
+        </div>
+
+        <div id="tracking-list" class="tracking-cards"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="track-detail-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">รายละเอียดและการติดตามสถานะ</h3>
+        <button type="button" class="modal-close" data-close-modal="track-detail-modal">×</button>
+      </div>
+      <div id="track-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="track-detail-modal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/repair.js"></script>
+</body>
+</html>

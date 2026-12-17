@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายงานสรุปและตั้งค่าระบบ | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body data-page="admin-reports">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <!-- Reports Section -->
+        <section id="admin-reports-section">
+          <div class="toolbar">
+            <h2 style="margin:0;font-size:18px;">📑 สรุปผลการดำเนินงานแจ้งซ่อม</h2>
+            <div class="toolbar-group">
+              <button type="button" id="btn-export-csv" class="btn btn-primary">⬇️ ส่งออก CSV (Excel)</button>
+              <button type="button" id="btn-print-report" class="btn btn-outline">🖨️ พิมพ์รายงาน</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">งานซ่อมทั้งหมด</div>
+                <div class="stat-value" id="rep-total">0</div>
+              </div>
+              <div class="stat-icon blue">📋</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">ซ่อมเสร็จสมบูรณ์</div>
+                <div class="stat-value" id="rep-completed">0</div>
+              </div>
+              <div class="stat-icon green">✅</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">กำลังดำเนินการ / ค้าง</div>
+                <div class="stat-value" id="rep-active">0</div>
+              </div>
+              <div class="stat-icon amber">⏳</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">อัตราความสำเร็จ</div>
+                <div class="stat-value" id="rep-rate">0%</div>
+              </div>
+              <div class="stat-icon sky">📈</div>
+            </div>
+          </div>
+
+          <div class="admin-grid-2">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">🏢 สถิติงานซ่อมแยกตามอาคาร</h2></div>
+              <div class="card-body"><div id="report-building-bars" class="chart-bar-list"></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">🖥️ สถิติงานซ่อมแยกตามหมวดหมู่</h2></div>
+              <div class="card-body"><div id="report-category-bars" class="chart-bar-list"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">👷 รายงานสรุปผลการปฏิบัติงานเจ้าหน้าที่ซ่อม</h2></div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>เจ้าหน้าที่ซ่อม</th>
+                    <th>ความเชี่ยวชาญ</th>
+                    <th>รับมอบหมายทั้งหมด</th>
+                    <th>รอดำเนินการ</th>
+                    <th>กำลังซ่อม</th>
+                    <th>ซ่อมเสร็จแล้ว</th>
+                    <th>อัตราปิดงาน</th>
+                  </tr>
+                </thead>
+                <tbody id="report-tech-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- System Settings Section -->
+        <section id="admin-settings-section" style="display:none;">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">⚙️ ตั้งค่าข้อมูลระบบและวิทยาลัย</h2></div>
+              <div class="card-body">
+                <form id="system-settings-form">
+                  <div class="form-group">
+                    <label class="form-label" for="set-sys-name">ชื่อระบบ</label>
+                    <input type="text" id="set-sys-name" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-college-name">ชื่อวิทยาลัย / สถานศึกษา</label>
+                    <input type="text" id="set-college-name" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="set-address">ที่อยู่สถานศึกษา</label>
+                    <input type="text" id="set-address" class="form-control" />
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="set-phone">เบอร์ติดต่อศูนย์ซ่อม</label>
+                      <input type="text" id="set-phone" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-email">อีเมลติดต่อระบบ</label>
+                      <input type="email" id="set-email" class="form-control" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">บันทึกการตั้งค่า</button>
+                </form>
+              </div>
+            </div>
+
+            <div style="display:grid;gap:18px;align-content:start;">
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">🏷️ จัดการหมวดหมู่อุปกรณ์</h2></div>
+                <div class="card-body">
+                  <div id="settings-categories-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+                  <form id="add-category-form" style="display:flex;gap:8px;">
+                    <input type="text" id="new-cat-icon" class="form-control" style="width:68px;text-align:center;" value="🔧" />
+                    <input type="text" id="new-cat-name" class="form-control" placeholder="เพิ่มหมวดหมู่อุปกรณ์ใหม่..." required />
+                    <button type="submit" class="btn btn-primary btn-sm">เพิ่ม</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">💾 การจัดการฐานข้อมูล (LocalStorage)</h2></div>
+                <div class="card-body">
+                  <p style="margin:0 0 12px;font-size:13.5px;color:#475569;">
+                    ระบบปัจจุบันใช้ LocalStorage ผ่านเลเยอร์ <code>RMS_DB</code> ซึ่งสามารถสำรองข้อมูลหรือรีเซ็ตข้อมูลสาธิตได้ทันที
+                  </p>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" id="btn-export-json" class="btn btn-outline">สำรองข้อมูล JSON</button>
+                    <button type="button" id="btn-reset-demo" class="btn btn-outline-danger">รีเซ็ตข้อมูลเริ่มต้น</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

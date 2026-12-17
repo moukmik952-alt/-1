@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หน้าหลักผู้แจ้งซ่อม | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/user.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <!-- Overview Section -->
+        <section id="user-overview-section">
+          <div class="welcome-banner">
+            <div>
+              <h2 id="welcome-name">สวัสดี</h2>
+              <p id="welcome-sub"></p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="report-repair.html" class="btn btn-white">+ แจ้งซ่อมอุปกรณ์ใหม่</a>
+              <a href="user-tracking.html?view=status" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.4);">ติดตามสถานะ</a>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">แจ้งซ่อมทั้งหมด</div>
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-sub">คำขอของคุณทั้งหมด</div>
+              </div>
+              <div class="stat-icon blue">📋</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">รอดำเนินการ</div>
+                <div class="stat-value" id="stat-pending">0</div>
+                <div class="stat-sub">รอตรวจสอบและรับงาน</div>
+              </div>
+              <div class="stat-icon amber">⏳</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">กำลังซ่อม</div>
+                <div class="stat-value" id="stat-progress">0</div>
+                <div class="stat-sub">ช่างกำลังดำเนินการ</div>
+              </div>
+              <div class="stat-icon sky">🔧</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">ซ่อมเสร็จแล้ว</div>
+                <div class="stat-value" id="stat-completed">0</div>
+                <div class="stat-sub">พร้อมใช้งานปกติ</div>
+              </div>
+              <div class="stat-icon green">✅</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📋 รายการแจ้งซ่อมล่าสุดของคุณ</h2>
+              <a href="user-tracking.html?view=list" class="btn btn-outline btn-sm">ดูทั้งหมด</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>เลขที่ใบแจ้งซ่อม</th>
+                    <th>อุปกรณ์ / หมวดหมู่</th>
+                    <th>สถานที่ (อาคาร / ห้อง)</th>
+                    <th>ช่างผู้รับผิดชอบ</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-repairs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="user-profile-section" style="display:none;">
+          <div class="card" style="max-width:760px;">
+            <div class="card-header">
+              <h2 class="card-title">👤 ข้อมูลส่วนตัวของฉัน</h2>
+            </div>
+            <div class="card-body">
+              <form id="user-profile-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label">ชื่อผู้ใช้งาน (Username)</label>
+                    <input type="text" id="prof-username" class="form-control" disabled />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">ประเภทผู้ใช้งาน</label>
+                    <input type="text" id="prof-usertype" class="form-control" disabled />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-fullname">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+                    <input type="text" id="prof-fullname" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-department">แผนกวิชา / ชั้นเรียน</label>
+                    <input type="text" id="prof-department" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-phone">เบอร์โทรศัพท์</label>
+                    <input type="text" id="prof-phone" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prof-email">อีเมล</label>
+                    <input type="email" id="prof-email" class="form-control" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="prof-password">เปลี่ยนรหัสผ่านใหม่ (เว้นว่างไว้หากไม่ต้องการเปลี่ยน)</label>
+                    <input type="password" id="prof-password" class="form-control" placeholder="รหัสผ่านใหม่" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:flex-end;">
+                  <a href="user-dashboard.html" class="btn btn-secondary">กลับหน้าหลัก</a>
+                  <button type="submit" class="btn btn-primary">บันทึกการแก้ไขข้อมูล</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/user.js"></script>
+</body>
+</html>

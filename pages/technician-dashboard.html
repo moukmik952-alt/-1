@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th" class="auth-pending">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard งานซ่อม | Repair Management System</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/technician.css" />
+</head>
+<body data-page="tech-dashboard">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="content-area">
+        <!-- Overview -->
+        <section id="tech-overview-section">
+          <div class="tech-hero">
+            <div>
+              <h2 id="tech-welcome-name">สวัสดีช่างซ่อม</h2>
+              <p id="tech-welcome-sub"></p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="technician-jobs.html?filter=pending" class="btn btn-primary">ดูงานรอดำเนินการ</a>
+              <a href="technician-history.html" class="btn btn-outline" style="background:#fff;">ประวัติการซ่อม</a>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">งานที่ได้รับมอบหมาย</div>
+                <div class="stat-value" id="stat-assigned">0</div>
+                <div class="stat-sub">ทั้งหมดของคุณ</div>
+              </div>
+              <div class="stat-icon blue">🧰</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">รอดำเนินการ</div>
+                <div class="stat-value" id="stat-pending">0</div>
+                <div class="stat-sub">รอรับงานซ่อม</div>
+              </div>
+              <div class="stat-icon amber">⏳</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">กำลังซ่อม</div>
+                <div class="stat-value" id="stat-progress">0</div>
+                <div class="stat-sub">กำลังดำเนินการ</div>
+              </div>
+              <div class="stat-icon sky">🔧</div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">ซ่อมเสร็จแล้ว</div>
+                <div class="stat-value" id="stat-completed">0</div>
+                <div class="stat-sub">ปิดงานเรียบร้อย</div>
+              </div>
+              <div class="stat-icon green">✅</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🛠️ งานซ่อมที่ต้องดำเนินการตอนนี้</h2>
+              <a href="technician-jobs.html" class="btn btn-outline btn-sm">ดูงานทั้งหมด</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>เลขที่ / ความด่วน</th>
+                    <th>อุปกรณ์ / หมวดหมู่</th>
+                    <th>อาคาร / ห้อง</th>
+                    <th>ผู้แจ้งซ่อม</th>
+                    <th>สถานะ</th>
+                    <th>จัดการงาน</th>
+                  </tr>
+                </thead>
+                <tbody id="tech-active-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Technician Profile -->
+        <section id="tech-profile-section" style="display:none;">
+          <div class="card" style="max-width:760px;">
+            <div class="card-header">
+              <h2 class="card-title">👷 โปรไฟล์เจ้าหน้าที่ซ่อม</h2>
+            </div>
+            <div class="card-body">
+              <form id="tech-profile-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label">ชื่อผู้ใช้งาน (Username)</label>
+                    <input type="text" id="tp-username" class="form-control" disabled />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="tp-fullname">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+                    <input type="text" id="tp-fullname" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="tp-department">สังกัด / ศูนย์ซ่อม</label>
+                    <input type="text" id="tp-department" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="tp-specialty">ความเชี่ยวชาญเฉพาะทาง</label>
+                    <input type="text" id="tp-specialty" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="tp-phone">เบอร์โทรศัพท์</label>
+                    <input type="text" id="tp-phone" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="tp-email">อีเมล</label>
+                    <input type="email" id="tp-email" class="form-control" />
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="tp-password">เปลี่ยนรหัสผ่านใหม่ (เว้นว่างหากไม่เปลี่ยน)</label>
+                    <input type="password" id="tp-password" class="form-control" />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;">
+                  <a href="technician-dashboard.html" class="btn btn-secondary">กลับ Dashboard</a>
+                  <button type="submit" class="btn btn-primary">บันทึกข้อมูลโปรไฟล์</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="tech-detail-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">รายละเอียดและรูปภาพอุปกรณ์</h3>
+        <button type="button" class="modal-close" data-close-modal="tech-detail-modal">×</button>
+      </div>
+      <div id="tech-detail-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="tech-detail-modal">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Repair Modal -->
+  <div id="tech-complete-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">บันทึกผลการซ่อมและปิดงาน</h3>
+        <button type="button" class="modal-close" data-close-modal="tech-complete-modal">×</button>
+      </div>
+      <form id="tech-complete-form">
+        <div class="modal-body">
+          <input type="hidden" id="comp-repair-id" />
+          <div style="padding:10px 14px;background:#eff6ff;border-radius:10px;margin-bottom:14px;font-weight:700;color:#1d4ed8;" id="comp-ticket-label"></div>
+          <div class="form-group">
+            <label class="form-label" for="comp-repaired-eq">ระบุอุปกรณ์ที่ซ่อมเสร็จแล้ว <span class="required-star">*</span></label>
+            <input type="text" id="comp-repaired-eq" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comp-parts">อะไหล่ / วัสดุที่ใช้ (ถ้ามี)</label>
+            <input type="text" id="comp-parts" class="form-control" placeholder="เช่น เปลี่ยนสาย HDMI, ทำความสะอาด RAM" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="comp-note">บันทึกผลการซ่อม <span class="required-star">*</span></label>
+            <textarea id="comp-note" class="form-control" placeholder="สรุปสาเหตุ การแก้ไข และผลการทดสอบหลังซ่อม" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="tech-complete-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-success">✅ ยืนยันซ่อมเสร็จแล้ว</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/database.js"></script>
+  <script src="../js/security.js"></script>
+  <script src="../js/ai-assistant.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/technician.js"></script>
+</body>
+</html>
